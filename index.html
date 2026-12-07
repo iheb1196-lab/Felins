@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Félins &amp; Croquettes — Animalerie conseil à La Soukra</title>
+    <meta
+      name="description"
+      content="Croquettes, pâtées, litière et accessoires pour chats et chiens. Conseil nutrition gratuit sur WhatsApp et livraison en 24 h dans le Grand Tunis."
+    />
+    <meta name="theme-color" content="#F5F1E8" />
+    <link rel="icon" type="image/svg+xml" href="/logo-ink.svg" />
+    <link rel="preload" href="/animals.svg" as="image" type="image/svg+xml" />
+
+    <!-- Decides before first paint whether the loading screen plays: once per session, never
+         with reduced motion. Also unlocks scrolling after 6.5 s even if the app fails to load.
+         The key "fc-intro" is shared with src/intro.ts. -->
+    <script>
+      (function () {
+        var d = document.documentElement, s = "skip";
+        try {
+          if (!sessionStorage.getItem("fc-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) s = "play";
+        } catch (e) {}
+        d.dataset.intro = s;
+        if (s === "play") setTimeout(function () { if (d.dataset.intro === "play") d.dataset.intro = "done"; }, 6500);
+      })();
+    </script>
+
+    <!-- Loading screen styles live here, not in the bundle, so it paints before any JS or CSS loads.
+         One pass of the design's 8 s loop (≈ 5 s): arch draws → animals rise → wordmark slides up →
+         the arch opens like a window onto the page. -->
+    <style>
+      html { background: #f5f1e8; }
+      html[data-intro="play"] { overflow: hidden; }
+      html:not([data-intro="play"]) .intro { display: none; }
+      .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; color: #141210; }
+      .intro__cover { position: absolute; inset: 0; background: #f5f1e8; animation: intro-fade-out .28s linear 3.68s both; }
+      .intro__center { position: absolute; inset: 0; box-sizing: border-box; padding-bottom: 3vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+      .intro__mark { position: relative; flex: none; width: 260px; height: 230px; }
+      .intro__window { position: absolute; left: 5px; top: 5px; width: 250px; height: 210.75px; border-radius: 125px 125px 0 0; box-shadow: 0 0 0 4000px #f5f1e8; transform-origin: 50% 55%; animation: intro-window 1.24s cubic-bezier(.7, 0, .25, 1) 3.68s both; }
+      .intro__out { animation: intro-fade-out .28s linear 3.6s both; }
+      .intro__mark .intro__out { position: absolute; inset: 0; }
+      .intro__arch { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+      .intro__arch path { stroke-dasharray: 452; animation: intro-draw 1.4s cubic-bezier(.65, 0, .35, 1) .4s both; }
+      .intro__animals { position: absolute; left: 68.75px; top: 26.25px; width: 121.25px; height: 200.5px; overflow: hidden; }
+      .intro__animals img { display: block; width: 121.25px; height: 202.5px; animation: intro-animals 1.04s cubic-bezier(.16, 1, .3, 1) 1.28s both; }
+      .intro__words { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .intro__wordmark { display: flex; gap: .3em; padding-left: .16em; font-family: "Bodoni Moda Variable", "Bodoni 72", Didot, "Times New Roman", serif; font-weight: 900; font-size: 19px; line-height: 1.5; letter-spacing: .16em; white-space: nowrap; }
+      .intro__wordmark > span { display: block; overflow: hidden; }
+      .intro__rise { display: block; animation: intro-rise .72s cubic-bezier(.16, 1, .3, 1) 2s both; }
+      .intro__rise--1 { animation-delay: 2.08s; }
+      .intro__rise--2 { animation-delay: 2.16s; }
+      .intro__tag { padding-left: .46em; font-family: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif; font-size: 11px; line-height: 1; letter-spacing: .46em; color: #5a544b; animation: intro-fade-in .56s linear 2.4s both; }
+      @keyframes intro-fade-out { to { opacity: 0; } }
+      @keyframes intro-fade-in { from { opacity: 0; } }
+      @keyframes intro-draw { from { stroke-dashoffset: 452; } to { stroke-dashoffset: 0; } }
+      @keyframes intro-animals { from { opacity: 0; transform: translateY(24px); } }
+      @keyframes intro-rise { from { transform: translateY(105%); } }
+      @keyframes intro-window { to { transform: scale(18); } }
+    </style>
+  </head>
+  <body>
+    <div class="intro" aria-hidden="true">
+      <div class="intro__cover"></div>
+      <div class="intro__center">
+        <div class="intro__mark">
+          <div class="intro__window"></div>
+          <div class="intro__out">
+            <svg class="intro__arch" width="260" height="230" viewBox="0 0 208 184" fill="none">
+              <path d="M4 172.6V104a100 100 0 0 1 200 0v68.6" stroke="#141210" stroke-width="0.8" />
+            </svg>
+            <div class="intro__animals"><img src="/animals.svg" alt="" width="97" height="162" /></div>
+          </div>
+        </div>
+        <div class="intro__out intro__words">
+          <div class="intro__wordmark">
+            <span><span class="intro__rise">FÉLINS</span></span>
+            <span><span class="intro__rise intro__rise--1">&amp;</span></span>
+            <span><span class="intro__rise intro__rise--2">CROQUETTES</span></span>
+          </div>
+          <span class="intro__tag">PET SHOP</span>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
