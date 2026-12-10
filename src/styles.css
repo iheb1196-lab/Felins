@@ -10,6 +10,8 @@
   --beige: #e9e2d3;
   --beige-hover: #e2daca;
   --accent: #cb9238;
+  --accent-soft: #cb923855;
+  --door-open: #d9d0bf;
 
   --serif: "Bodoni Moda Variable", "Bodoni 72", Didot, "Times New Roman", serif;
   --sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
@@ -53,7 +55,8 @@ a {
 a:hover {
   color: var(--muted);
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -195,6 +198,10 @@ ol {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
+}
+
+.link-underline--sm {
+  font-size: 15px;
 }
 
 .foot-link {
@@ -495,25 +502,6 @@ ol {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.tile:hover {
-  color: var(--ink);
-}
-.tile__photo {
-  aspect-ratio: 6 / 5;
-  border-radius: 999px 999px 0 0;
-  justify-content: center;
-  padding: 0 24px 28px;
-}
-.tile:hover .tile__photo {
-  background: var(--beige-hover);
-}
-.tile__body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 .tile__row {
   display: flex;
@@ -527,17 +515,119 @@ ol {
   font-size: 40px;
   line-height: 1.1;
 }
-.tile__cta {
+
+/* The door swings open (hover on mouse devices, tap everywhere) onto the aisle behind it */
+.doorway {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  perspective: 1600px;
+}
+.doorway__door {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--beige);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px 28px;
+  transform-origin: left center;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.8s ease;
+}
+.doorway--right .doorway__door {
+  transform-origin: right center;
+}
+.doorway__knob {
+  position: absolute;
+  right: 7%;
+  top: 60%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.doorway--right .doorway__knob {
+  right: auto;
+  left: 7%;
+}
+.doorway__inside {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px clamp(20px, 7%, 48px) 20%;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1.2;
+  text-align: center;
+  /* hidden (and out of the tab order) once the door has finished closing */
+  visibility: hidden;
+  transition: visibility 0s linear 0.8s;
+}
+.doorway--right .doorway__inside {
+  padding: 0 20% clamp(20px, 7%, 48px) 24px;
+}
+.doorway__label {
+  margin-bottom: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+.doorway__link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  min-height: 44px;
+  color: var(--cream);
+  text-decoration: none;
 }
-.tile__items {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--muted);
+.doorway__link:hover {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.doorway.is-open .doorway__inside {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.doorway.is-open .doorway__door {
+  background: var(--door-open);
+  transform: rotateY(80deg);
+}
+.doorway--right.is-open .doorway__door {
+  transform: rotateY(-80deg);
+}
+@media (hover: hover) {
+  .doorway:hover .doorway__inside {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .doorway:hover .doorway__door {
+    background: var(--door-open);
+    transform: rotateY(80deg);
+  }
+  .doorway--right:hover .doorway__door {
+    transform: rotateY(-80deg);
+  }
 }
 
 /* Conseil */
@@ -557,6 +647,31 @@ ol {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
+}
+.h2--sentence {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.24;
+}
+.token {
+  font: inherit;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0 0.08em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--accent);
+  transition: background-color 0.2s;
+}
+.token:hover {
+  background: rgb(245 241 232 / 0.14);
 }
 .conseil__lead {
   max-width: 32em;
@@ -622,6 +737,168 @@ ol {
   color: var(--muted-dark);
 }
 
+/* Le test de l'étiquette */
+.etiquette {
+  padding-top: 112px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 72px;
+}
+.etiquette__copy {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.etiquette__lead {
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.etiquette__panel {
+  width: 100%;
+  min-height: 212px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.etiquette__count {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.etiquette__answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.etiquette__title {
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.15;
+}
+.etiquette__text {
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.etiquette__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+.etiquette__actions .btn {
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.etiquette__actions .btn:hover {
+  background: var(--ink);
+}
+
+.label-card {
+  flex: 1.2 1 440px;
+  min-width: 0;
+  padding: clamp(20px, 5%, 40px);
+  background: #fbf8f2;
+  border: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.label-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.label-card__head,
+.label-card__heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label-card__name {
+  font-weight: 900;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.label-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label-card__block--ration {
+  gap: 10px;
+}
+.label-card__text {
+  font-size: 17px;
+  line-height: 2.1;
+}
+.label-card__note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.zone {
+  font: inherit;
+  line-height: 1.5;
+  color: inherit;
+  margin: 0;
+  padding: 0.15em 0.35em;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--accent-soft);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.zone.is-on {
+  background: var(--ink);
+  color: var(--cream);
+}
+.zone--ration {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  line-height: 1.4;
+  text-align: left;
+}
+.ration {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ration__weight {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.ration__dose {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
 /* Sélection */
 .products {
   display: grid;
@@ -658,6 +935,162 @@ ol {
   font-weight: 500;
   font-size: 22px;
   line-height: 1.2;
+}
+
+/* Vos questions */
+.questions-section {
+  border-top: 1px solid var(--line);
+}
+.questions {
+  padding-top: 112px;
+  padding-bottom: 112px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 72px;
+}
+.questions__col {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.faq {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 8px 6px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+.faq__q:hover {
+  background: #efeadf;
+}
+.faq__q.is-on {
+  font-weight: 600;
+}
+.faq__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.faq__q.is-on .faq__dot {
+  opacity: 1;
+}
+
+.chat {
+  flex: 1 1 440px;
+  min-width: 0;
+  min-height: 440px;
+  padding: clamp(18px, 4%, 28px);
+  background: var(--beige);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chat__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d0c7b5;
+}
+.chat__logo {
+  height: 36px;
+  width: auto;
+}
+.chat__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.3;
+}
+.chat__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.chat__status {
+  font-size: 13px;
+  color: var(--muted);
+}
+.chat__thread {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.chat__exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bubble {
+  animation: bubble-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bubble--me,
+.bubble--shop {
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.bubble--me {
+  align-self: flex-end;
+  max-width: 82%;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.bubble--shop {
+  align-self: flex-start;
+  max-width: 86%;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--cream);
+  color: var(--ink);
+  animation-delay: 0.3s;
+}
+.bubble--cta {
+  align-self: flex-start;
+  margin-top: 6px;
+  animation-delay: 0.6s;
+}
+.chat__note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@keyframes bubble-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorway__door {
+    transition: none;
+  }
+  .bubble {
+    animation: none;
+  }
 }
 
 /* Boutique */

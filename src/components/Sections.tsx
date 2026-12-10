@@ -1,5 +1,5 @@
 import { products, site } from "../lib/site";
-import { ArrowIcon, ChatIcon, Rating } from "./icons";
+import { ArrowIcon, Rating } from "./icons";
 
 const stats = [
   { value: "Gratuit", text: "Le conseil nutrition, sur WhatsApp comme en boutique." },
@@ -19,106 +19,6 @@ export function Stats() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-const rayons = [
-  {
-    title: "Chats",
-    photo: "[ Photo · un chat ]",
-    label: "Emplacement pour une photo de chat",
-    items: "Croquettes · Pâtées & sachets · Friandises · Litière · Accessoires",
-  },
-  {
-    title: "Chiens",
-    photo: "[ Photo · un chien ]",
-    label: "Emplacement pour une photo de chien",
-    items: "Croquettes · Pâtées · Friandises · Hygiène & soin · Accessoires",
-  },
-];
-
-export function Rayons() {
-  return (
-    <section id="rayons" className="wrap section">
-      <div className="section__head section__head--wide">
-        <div className="section__titles">
-          <span className="eyebrow">Les rayons</span>
-          <h2 className="h2 serif">
-            Côté chats, <em>côté chiens.</em>
-          </h2>
-        </div>
-        <p className="section__intro">
-          Alimentation, hygiène, accessoires : une sélection resserrée, choisie pour sa qualité plutôt que pour
-          remplir les étagères.
-        </p>
-      </div>
-      <div className="tiles">
-        {rayons.map((r) => (
-          <a key={r.title} className="tile" href="#selection">
-            <div className="tile__photo placeholder" role="img" aria-label={r.label}>
-              <span className="placeholder__label">{r.photo}</span>
-            </div>
-            <div className="tile__body">
-              <div className="tile__row">
-                <h3 className="tile__title serif">{r.title}</h3>
-                <span className="tile__cta">
-                  <span>Voir le rayon</span>
-                  <ArrowIcon />
-                </span>
-              </div>
-              <span className="tile__items">{r.items}</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const steps = [
-  { title: "Vous nous écrivez", text: "Quelques lignes sur votre compagnon suffisent : son âge, son poids, ses habitudes." },
-  { title: "On vous conseille", text: "Une recommandation adaptée à ses besoins, expliquée simplement." },
-  { title: "On vous livre", text: "Votre commande arrive chez vous en 24 h, partout dans le Grand Tunis." },
-];
-
-export function Conseil() {
-  return (
-    <section id="conseil" className="dark">
-      <div className="wrap conseil">
-        <div className="conseil__copy">
-          <span className="eyebrow eyebrow--dark">Conseil nutrition · gratuit</span>
-          <h2 className="h2 serif">
-            Dites-nous qui il est. <em className="accent">On vous dit quoi lui donner.</em>
-          </h2>
-          <p className="conseil__lead">
-            Âge, poids, race, stérilisation, petites sensibilités : chaque animal a ses besoins. Écrivez-nous, on
-            vous répond avec une recommandation claire, sans engagement.
-          </p>
-          <div className="conseil__actions">
-            <a className="btn btn--cream btn--lg" href={site.whatsapp}>
-              <ChatIcon />
-              <span>Écrire sur WhatsApp</span>
-            </a>
-            <a className="foot-link conseil__phone" href={site.whatsapp}>
-              {site.phone}
-            </a>
-          </div>
-        </div>
-        <ol className="steps">
-          {steps.map((s, i) => (
-            <li key={s.title} className="steps__item">
-              <span className="steps__num serif" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="steps__body">
-                <h3 className="steps__title">{s.title}</h3>
-                <p className="steps__text">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

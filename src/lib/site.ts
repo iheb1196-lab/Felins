@@ -9,6 +9,9 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=F%C3%A9lins%20%26%20Croquettes%20La%20Soukra",
 } as const;
 
+/** WhatsApp chat link with a pre-filled message. */
+export const whatsappText = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
 export const products = [
   { category: "Chat · Croquettes" },
   { category: "Chien · Croquettes" },
