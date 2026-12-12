@@ -25,6 +25,7 @@ export default function SiteHeader() {
           <nav aria-label="Navigation principale" className="nav">
             <a className="nav__link" href="#rayons">Chats</a>
             <a className="nav__link" href="#rayons">Chiens</a>
+            <a className="nav__link" href="#catalogue">Catalogue</a>
             <a className="nav__link" href="#conseil">Conseil nutrition</a>
             <a className="nav__link" href="#boutique">La boutique</a>
           </nav>

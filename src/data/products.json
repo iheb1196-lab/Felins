@@ -1,0 +1,1418 @@
+{
+  "currency": "DT",
+  "rayons": [
+    {
+      "id": "chats",
+      "label": "Chats",
+      "animal": "Chat"
+    },
+    {
+      "id": "chiens",
+      "label": "Chiens",
+      "animal": "Chien"
+    }
+  ],
+  "categories": [
+    {
+      "id": "chat-croquettes",
+      "rayon": "chats",
+      "label": "Croquettes"
+    },
+    {
+      "id": "chat-patees",
+      "rayon": "chats",
+      "label": "Pâtées & sachets"
+    },
+    {
+      "id": "chat-friandises",
+      "rayon": "chats",
+      "label": "Friandises"
+    },
+    {
+      "id": "chat-litiere",
+      "rayon": "chats",
+      "label": "Litière"
+    },
+    {
+      "id": "chat-accessoires",
+      "rayon": "chats",
+      "label": "Accessoires"
+    },
+    {
+      "id": "chien-croquettes",
+      "rayon": "chiens",
+      "label": "Croquettes"
+    },
+    {
+      "id": "chien-patees",
+      "rayon": "chiens",
+      "label": "Pâtées"
+    },
+    {
+      "id": "chien-friandises",
+      "rayon": "chiens",
+      "label": "Friandises"
+    }
+  ],
+  "products": [
+    {
+      "id": "josi-chaton-1-9-kg",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi chaton",
+      "size": "1,9 kg",
+      "price": 39,
+      "image": "products/josi-chaton.webp"
+    },
+    {
+      "id": "josi-crunchy-chicken-650-g",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi crunchy chicken",
+      "size": "650 g",
+      "price": 18,
+      "image": "products/josi-crunchy-chicken.webp"
+    },
+    {
+      "id": "josi-crunchy-chicken-1-9-kg",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi crunchy chicken",
+      "size": "1,9 kg",
+      "price": 35,
+      "image": "products/josi-crunchy-chicken.webp"
+    },
+    {
+      "id": "josi-crispy-duck-650-g",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi crispy duck",
+      "size": "650 g",
+      "price": 17,
+      "image": "products/josi-crispy-duck.webp"
+    },
+    {
+      "id": "josi-crispy-duck-1-9-kg",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi crispy duck",
+      "size": "1,9 kg",
+      "price": 34,
+      "image": "products/josi-crispy-duck.webp"
+    },
+    {
+      "id": "ownat-kitten-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat kitten",
+      "size": "1,5 kg",
+      "price": 41,
+      "image": "products/ownat-kitten.webp"
+    },
+    {
+      "id": "ownat-sterilise-vrac-500-g",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat stérilisé vrac",
+      "size": "500 g",
+      "price": 12,
+      "image": "products/ownat-sterilise-vrac.webp"
+    },
+    {
+      "id": "ownat-sterilise-vrac-1-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat stérilisé vrac",
+      "size": "1 kg",
+      "price": 24,
+      "image": "products/ownat-sterilise-vrac.webp"
+    },
+    {
+      "id": "ownat-sterilise-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat stérilisé",
+      "size": "1,5 kg",
+      "price": 36,
+      "image": "products/ownat-sterilise-vrac.webp"
+    },
+    {
+      "id": "ownat-sterilise-4-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat stérilisé",
+      "size": "4 kg",
+      "price": 75,
+      "image": "products/ownat-sterilise-vrac.webp"
+    },
+    {
+      "id": "ownat-sterilise-12-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat stérilisé",
+      "size": "12 kg",
+      "price": 251,
+      "image": "products/ownat-sterilise-vrac.webp"
+    },
+    {
+      "id": "ownat-hairball-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat hairball",
+      "size": "1,5 kg",
+      "price": 37,
+      "image": "products/ownat-hairball.webp"
+    },
+    {
+      "id": "ownat-dailycare-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat dailycare",
+      "size": "1,5 kg",
+      "price": 33,
+      "image": "products/ownat-dailycare.webp"
+    },
+    {
+      "id": "ownat-dailycare-4-kg",
+      "category": "chat-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat dailycare",
+      "size": "4 kg",
+      "price": 66,
+      "image": "products/ownat-dailycare.webp"
+    },
+    {
+      "id": "brit-chaton-poulet-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit chaton poulet",
+      "size": "1,5 kg",
+      "price": 34,
+      "image": "products/brit-chaton-poulet.webp"
+    },
+    {
+      "id": "brit-adulte-poulet-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit adulte poulet",
+      "size": "1,5 kg",
+      "price": 31,
+      "image": "products/brit-adulte-poulet.webp"
+    },
+    {
+      "id": "brit-adulte-saumon-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit adulte saumon",
+      "size": "1,5 kg",
+      "price": 34,
+      "image": "products/brit-adulte-saumon.webp"
+    },
+    {
+      "id": "brit-sensible-agneau-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit sensible agneau",
+      "size": "1,5 kg",
+      "price": 35,
+      "image": "products/brit-sensible-agneau.webp"
+    },
+    {
+      "id": "brit-sterilise-saumon-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit stérilisé saumon",
+      "size": "1,5 kg",
+      "price": 37,
+      "image": "products/brit-sterilise-saumon.webp"
+    },
+    {
+      "id": "brit-sterilise-poulet-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit",
+      "name": "Brit stérilisé poulet",
+      "size": "1,5 kg",
+      "price": 32,
+      "image": "products/brit-sterilise-poulet.webp"
+    },
+    {
+      "id": "brit-care-haircare-2-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care haircare",
+      "size": "2 kg",
+      "price": 55,
+      "image": "products/brit-care-haircare.webp"
+    },
+    {
+      "id": "brit-care-sterilise-urinary-health-2-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care stérilisé urinary health",
+      "size": "2 kg",
+      "price": 55,
+      "image": "products/brit-care-sterilise-urinary-health.webp"
+    },
+    {
+      "id": "brit-care-sterilise-urinary-health-7-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care stérilisé urinary health",
+      "size": "7 kg",
+      "price": 169,
+      "image": "products/brit-care-sterilise-urinary-health.webp"
+    },
+    {
+      "id": "brit-care-sterilise-controle-du-poids",
+      "category": "chat-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care stérilisé contrôle du poids",
+      "size": null,
+      "price": 55,
+      "image": "products/brit-care-sterilise-controle-du-poids.webp"
+    },
+    {
+      "id": "brit-care-sensitive-2-kg",
+      "category": "chat-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care sensitive",
+      "size": "2 kg",
+      "price": 59,
+      "image": "products/brit-care-sensitive.webp"
+    },
+    {
+      "id": "josi-chat-sterilise-1-9-kg",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi chat stérilisé",
+      "size": "1,9 kg",
+      "price": 37,
+      "image": "products/josi-chat-sterilise.webp"
+    },
+    {
+      "id": "josi-chat-sterilise-650-g",
+      "category": "chat-croquettes",
+      "brand": "Josi",
+      "name": "Josi chat stérilisé",
+      "size": "650 g",
+      "price": 16,
+      "image": "products/josi-chat-sterilise.webp"
+    },
+    {
+      "id": "carnilove-sterilise-2-kg",
+      "category": "chat-croquettes",
+      "brand": "Carnilove",
+      "name": "Carnilove stérilisé",
+      "size": "2 kg",
+      "price": 71,
+      "image": "products/carnilove-sterilise.webp"
+    },
+    {
+      "id": "carnilove-hairball-2-kg",
+      "category": "chat-croquettes",
+      "brand": "Carnilove",
+      "name": "Carnilove hairball",
+      "size": "2 kg",
+      "price": 71,
+      "image": "products/carnilove-hairball.webp"
+    },
+    {
+      "id": "monge-chaton-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Monge",
+      "name": "Monge chaton",
+      "size": "1,5 kg",
+      "price": 62.5,
+      "image": "products/monge-chaton.webp"
+    },
+    {
+      "id": "monge-sterilise-poulet-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Monge",
+      "name": "Monge stérilisé poulet",
+      "size": "1,5 kg",
+      "price": 60,
+      "image": "products/monge-sterilise-poulet.webp"
+    },
+    {
+      "id": "monge-hairball-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Monge",
+      "name": "Monge hairball",
+      "size": "1,5 kg",
+      "price": 62,
+      "image": "products/monge-hairball.webp"
+    },
+    {
+      "id": "monge-adulte-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Monge",
+      "name": "Monge adulte",
+      "size": "1,5 kg",
+      "price": 57,
+      "image": "products/monge-adulte.webp"
+    },
+    {
+      "id": "monge-senior-1-5-kg",
+      "category": "chat-croquettes",
+      "brand": "Monge",
+      "name": "Monge senior",
+      "size": "1,5 kg",
+      "price": 62.5,
+      "image": "products/monge-senior.webp"
+    },
+    {
+      "id": "chips-chat-adulte-300-g",
+      "category": "chat-croquettes",
+      "brand": null,
+      "name": "Chips chat adulte",
+      "size": "300 g",
+      "price": 5,
+      "image": "products/chips-chat-adulte.webp"
+    },
+    {
+      "id": "croc-cat-chat-adulte-poulet-500-g",
+      "category": "chat-croquettes",
+      "brand": "Croc'Cat",
+      "name": "Croc'Cat chat adulte poulet",
+      "size": "500 g",
+      "price": 6,
+      "image": "products/croc-cat-chat-adulte-poulet.webp"
+    },
+    {
+      "id": "croc-cat-chat-adulte-poulet-1-kg",
+      "category": "chat-croquettes",
+      "brand": "Croc'Cat",
+      "name": "Croc'Cat chat adulte poulet",
+      "size": "1 kg",
+      "price": 12,
+      "image": "products/croc-cat-chat-adulte-poulet.webp"
+    },
+    {
+      "id": "cotagro-sterilise-vrac-500-g",
+      "category": "chat-croquettes",
+      "brand": "Cotagro",
+      "name": "Cotagro stérilisé vrac",
+      "size": "500 g",
+      "price": 7.5,
+      "image": "products/cotagro-sterilise-vrac.webp"
+    },
+    {
+      "id": "cotagro-sterilise-vrac-1-kg",
+      "category": "chat-croquettes",
+      "brand": "Cotagro",
+      "name": "Cotagro stérilisé vrac",
+      "size": "1 kg",
+      "price": 15,
+      "image": "products/cotagro-sterilise-vrac.webp"
+    },
+    {
+      "id": "pochon-brit-chaton-poulet-100-g",
+      "category": "chat-patees",
+      "brand": "Brit",
+      "name": "Pochon Brit chaton poulet",
+      "size": "100 g",
+      "price": 3.5,
+      "image": "products/pochon-brit-chaton-poulet.webp"
+    },
+    {
+      "id": "pochon-brit-chat-adulte-agneau-100-g",
+      "category": "chat-patees",
+      "brand": "Brit",
+      "name": "Pochon Brit chat adulte agneau",
+      "size": "100 g",
+      "price": 3.5,
+      "image": "products/pochon-brit-chat-adulte-agneau.webp"
+    },
+    {
+      "id": "pochon-plaisir-chat-adulte-et-sterilise-poulet-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Pochon Plaisir chat adulte & stérilisé poulet",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/pochon-plaisir-chat-adulte-et-sterilise-poulet.webp"
+    },
+    {
+      "id": "pochon-royal-canin-sterilise-85-g",
+      "category": "chat-patees",
+      "brand": "Royal Canin",
+      "name": "Pochon Royal Canin stérilisé",
+      "size": "85 g",
+      "price": 8,
+      "image": "products/pochon-royal-canin-sterilise.webp"
+    },
+    {
+      "id": "pochon-plaisir-chat-adulte-et-sterilise-boeuf-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Pochon Plaisir chat adulte & stérilisé bœuf",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/pochon-plaisir-chat-adulte-et-sterilise-boeuf.webp"
+    },
+    {
+      "id": "miglior-gatto-saumon-et-thon-100-g",
+      "category": "chat-patees",
+      "brand": "Miglior Gatto",
+      "name": "Miglior Gatto saumon & thon",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/miglior-gatto-saumon-et-thon.webp"
+    },
+    {
+      "id": "miglior-gatto-poulet-et-dinde-100-g",
+      "category": "chat-patees",
+      "brand": "Miglior Gatto",
+      "name": "Miglior Gatto poulet & dinde",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/miglior-gatto-poulet-et-dinde.webp"
+    },
+    {
+      "id": "barquette-plaisir-chat-adulte-et-sterilise-dinde-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chat adulte & stérilisé dinde",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/barquette-plaisir-chat-adulte-et-sterilise-dinde.webp"
+    },
+    {
+      "id": "barquette-plaisir-chat-adulte-et-sterilise-poulet-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chat adulte & stérilisé poulet",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/barquette-plaisir-chat-adulte-et-sterilise-poulet.webp"
+    },
+    {
+      "id": "barquette-plaisir-chat-adulte-et-sterilise-boeuf-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chat adulte & stérilisé bœuf",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/barquette-plaisir-chat-adulte-et-sterilise-boeuf.webp"
+    },
+    {
+      "id": "barquette-plaisir-chat-adulte-et-sterilise-saumon-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chat adulte & stérilisé saumon",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/barquette-plaisir-chat-adulte-et-sterilise-saumon.webp"
+    },
+    {
+      "id": "barquette-plaisir-chat-adulte-et-sterilise-poisson-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chat adulte & stérilisé poisson",
+      "size": "100 g",
+      "price": 3,
+      "image": "products/barquette-plaisir-chat-adulte-et-sterilise-poisson.webp"
+    },
+    {
+      "id": "barquette-plaisir-chaton-poulet-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chaton poulet",
+      "size": "100 g",
+      "price": 3.3,
+      "image": "products/barquette-plaisir-chaton-poulet.webp"
+    },
+    {
+      "id": "barquette-plaisir-chaton-saumon-100-g",
+      "category": "chat-patees",
+      "brand": "Plaisir",
+      "name": "Barquette Plaisir chaton saumon",
+      "size": "100 g",
+      "price": 3.3,
+      "image": "products/barquette-plaisir-chaton-saumon.webp"
+    },
+    {
+      "id": "barquette-morando-viande-fraiche-urinary-care-boeuf-et-foie-100-g",
+      "category": "chat-patees",
+      "brand": "Morando",
+      "name": "Barquette Morando viande fraîche urinary care bœuf & foie",
+      "size": "100 g",
+      "price": 4,
+      "image": "products/barquette-morando-viande-fraiche-urinary-care-boeuf-et-foie.webp"
+    },
+    {
+      "id": "barquette-morando-viande-fraiche-urinary-care-poulet-pommes-de-terre-et-petits-pois-100-g",
+      "category": "chat-patees",
+      "brand": "Morando",
+      "name": "Barquette Morando viande fraîche urinary care poulet, pommes de terre et petits pois",
+      "size": "100 g",
+      "price": 4,
+      "image": "products/barquette-morando-viande-fraiche-urinary-care-poulet-pommes-de-terre-et-petits-pois.webp"
+    },
+    {
+      "id": "wanpy-pudding-chaton-thon-et-poulet-375-g",
+      "category": "chat-patees",
+      "brand": "Wanpy",
+      "name": "Wanpy pudding chaton thon & poulet",
+      "size": "375 g",
+      "price": 7.5,
+      "image": "products/wanpy-pudding-chaton-thon-et-poulet.webp"
+    },
+    {
+      "id": "wanpy-pudding-chat-poulet-375-g",
+      "category": "chat-patees",
+      "brand": "Wanpy",
+      "name": "Wanpy pudding chat poulet",
+      "size": "375 g",
+      "price": 7.5,
+      "image": "products/wanpy-pudding-chat-poulet.webp"
+    },
+    {
+      "id": "wanpy-pudding-saumon-375-g",
+      "category": "chat-patees",
+      "brand": "Wanpy",
+      "name": "Wanpy pudding saumon",
+      "size": "375 g",
+      "price": 7.5,
+      "image": "products/wanpy-pudding-saumon.webp"
+    },
+    {
+      "id": "tomi-superpremium-all-life-stages-chaton-et-chat-poulet-et-foie-400-g",
+      "category": "chat-patees",
+      "brand": "Tomi",
+      "name": "Tomi superpremium all life stages chaton & chat poulet & foie",
+      "size": "400 g",
+      "price": 8,
+      "image": "products/tomi-superpremium-all-life-stages-chaton-et-chat-poulet-et-foie.webp"
+    },
+    {
+      "id": "tomi-superpremium-all-life-stages-chaton-et-chat-saumon-et-truite-400-g",
+      "category": "chat-patees",
+      "brand": "Tomi",
+      "name": "Tomi superpremium all life stages chaton & chat saumon & truite",
+      "size": "400 g",
+      "price": 8,
+      "image": "products/tomi-superpremium-all-life-stages-chaton-et-chat-saumon-et-truite.webp"
+    },
+    {
+      "id": "morando-professional-lapin-400-g",
+      "category": "chat-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional lapin",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-lapin.webp"
+    },
+    {
+      "id": "morando-professional-poulet-et-dinde-400-g",
+      "category": "chat-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional poulet & dinde",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-poulet-et-dinde.webp"
+    },
+    {
+      "id": "morando-professional-saumon-et-thon-400-g",
+      "category": "chat-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional saumon & thon",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-saumon-et-thon.webp"
+    },
+    {
+      "id": "morando-professional-boeuf-et-legumes-400-g",
+      "category": "chat-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional bœuf & légumes",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-boeuf-et-legumes.webp"
+    },
+    {
+      "id": "whiskas-thon-85-g",
+      "category": "chat-patees",
+      "brand": "Whiskas",
+      "name": "Whiskas thon",
+      "size": "85 g",
+      "price": 4.5,
+      "image": "products/whiskas-thon.webp"
+    },
+    {
+      "id": "whiskas-poulet-85-g",
+      "category": "chat-patees",
+      "brand": "Whiskas",
+      "name": "Whiskas poulet",
+      "size": "85 g",
+      "price": 4.5,
+      "image": "products/whiskas-poulet.webp"
+    },
+    {
+      "id": "whiskas-volailles-85-g",
+      "category": "chat-patees",
+      "brand": "Whiskas",
+      "name": "Whiskas volailles",
+      "size": "85 g",
+      "price": 4.5,
+      "image": "products/whiskas-volailles.webp"
+    },
+    {
+      "id": "voskes-pate-poulet-et-agneau-85-g",
+      "category": "chat-patees",
+      "brand": "Voskes",
+      "name": "Voskes pâté poulet & agneau",
+      "size": "85 g",
+      "price": 3.5,
+      "image": "products/voskes-pate-poulet-et-agneau.webp"
+    },
+    {
+      "id": "gourmet-gold-les-mousselines-lapin-85-g",
+      "category": "chat-patees",
+      "brand": "Gourmet Gold",
+      "name": "Gourmet Gold les mousselines lapin",
+      "size": "85 g",
+      "price": 4.95,
+      "image": "products/gourmet-gold-les-mousselines-lapin.webp"
+    },
+    {
+      "id": "gourmet-gold-les-mousselines-saumon-85-g",
+      "category": "chat-patees",
+      "brand": "Gourmet Gold",
+      "name": "Gourmet Gold les mousselines saumon",
+      "size": "85 g",
+      "price": 4.95,
+      "image": "products/gourmet-gold-les-mousselines-saumon.webp"
+    },
+    {
+      "id": "gourmet-gold-les-mousselines-rognons-85-g",
+      "category": "chat-patees",
+      "brand": "Gourmet Gold",
+      "name": "Gourmet Gold les mousselines rognons",
+      "size": "85 g",
+      "price": 4.95,
+      "image": "products/gourmet-gold-les-mousselines-rognons.webp"
+    },
+    {
+      "id": "gourmet-gold-les-mousselines-poulet-85-g",
+      "category": "chat-patees",
+      "brand": "Gourmet Gold",
+      "name": "Gourmet Gold les mousselines poulet",
+      "size": "85 g",
+      "price": 4.95,
+      "image": "products/gourmet-gold-les-mousselines-poulet.webp"
+    },
+    {
+      "id": "felix-delicieux-duos-agneau-poulet-et-tomates",
+      "category": "chat-patees",
+      "brand": "Félix",
+      "name": "Félix délicieux duos agneau, poulet et tomates",
+      "size": null,
+      "price": 4.5,
+      "image": "products/felix-delicieux-duos-agneau-poulet-et-tomates.webp"
+    },
+    {
+      "id": "felix-delicieux-duos-boeuf-volailles-et-haricots-verts",
+      "category": "chat-patees",
+      "brand": "Félix",
+      "name": "Félix délicieux duos bœuf, volailles et haricots verts",
+      "size": null,
+      "price": 4.5,
+      "image": "products/felix-delicieux-duos-boeuf-volailles-et-haricots-verts.webp"
+    },
+    {
+      "id": "felix-delicieux-duos-dinde-canard-et-carottes",
+      "category": "chat-patees",
+      "brand": "Félix",
+      "name": "Félix délicieux duos dinde, canard et carottes",
+      "size": null,
+      "price": 4.5,
+      "image": "products/felix-delicieux-duos-dinde-canard-et-carottes.webp"
+    },
+    {
+      "id": "felix-delicieux-duos-porc-gibiers-et-courgettes",
+      "category": "chat-patees",
+      "brand": "Félix",
+      "name": "Félix délicieux duos porc, gibiers et courgettes",
+      "size": null,
+      "price": 4.5,
+      "image": "products/felix-delicieux-duos-porc-gibiers-et-courgettes.webp"
+    },
+    {
+      "id": "gourmet-revelations-mousseline-au-boeuf",
+      "category": "chat-patees",
+      "brand": "Gourmet Revelations",
+      "name": "Gourmet Revelations mousseline au bœuf",
+      "size": null,
+      "price": 7,
+      "image": "products/gourmet-revelations-mousseline-au-boeuf.webp"
+    },
+    {
+      "id": "gourmet-revelations-mousseline-au-thon",
+      "category": "chat-patees",
+      "brand": "Gourmet Revelations",
+      "name": "Gourmet Revelations mousseline au thon",
+      "size": null,
+      "price": 7,
+      "image": "products/gourmet-revelations-mousseline-au-thon.webp"
+    },
+    {
+      "id": "gourmet-revelations-mousseline-au-poulet",
+      "category": "chat-patees",
+      "brand": "Gourmet Revelations",
+      "name": "Gourmet Revelations mousseline au poulet",
+      "size": null,
+      "price": 7,
+      "image": "products/gourmet-revelations-mousseline-au-poulet.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-sticks-a-lecher-poulet-6-x-14-g",
+      "category": "chat-friandises",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature sticks à lécher poulet",
+      "size": "6 × 14 g",
+      "price": 15,
+      "image": "products/brit-premium-by-nature-sticks-a-lecher-poulet.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-sticks-a-lecher-lapin-6-x-14-g",
+      "category": "chat-friandises",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature sticks à lécher lapin",
+      "size": "6 × 14 g",
+      "price": 15,
+      "image": "products/brit-premium-by-nature-sticks-a-lecher-lapin.webp"
+    },
+    {
+      "id": "wanpy-sticks-a-lecher-sterilise-thon-et-cranberries-5-x-14-g",
+      "category": "chat-friandises",
+      "brand": "Wanpy",
+      "name": "Wanpy sticks à lécher stérilisé thon & cranberries",
+      "size": "5 × 14 g",
+      "price": 10,
+      "image": "products/wanpy-sticks-a-lecher-sterilise-thon-et-cranberries.webp"
+    },
+    {
+      "id": "wanpy-sticks-a-lecher-poulet-a-lunite",
+      "category": "chat-friandises",
+      "brand": "Wanpy",
+      "name": "Wanpy sticks à lécher poulet",
+      "size": "à l’unité",
+      "price": 2,
+      "image": "products/wanpy-sticks-a-lecher-poulet.webp"
+    },
+    {
+      "id": "wanpy-sticks-a-lecher-thon-et-crevettes-a-lunite",
+      "category": "chat-friandises",
+      "brand": "Wanpy",
+      "name": "Wanpy sticks à lécher thon & crevettes",
+      "size": "à l’unité",
+      "price": 2,
+      "image": "products/wanpy-sticks-a-lecher-thon-et-crevettes.webp"
+    },
+    {
+      "id": "wanpy-sticks-a-lecher-thon-et-poisson-a-lunite",
+      "category": "chat-friandises",
+      "brand": "Wanpy",
+      "name": "Wanpy sticks à lécher thon & poisson",
+      "size": "à l’unité",
+      "price": 2,
+      "image": "products/wanpy-sticks-a-lecher-thon-et-poisson.webp"
+    },
+    {
+      "id": "wanpy-sticks-a-lecher-thon-et-saumon-a-lunite",
+      "category": "chat-friandises",
+      "brand": "Wanpy",
+      "name": "Wanpy sticks à lécher thon & saumon",
+      "size": "à l’unité",
+      "price": 2,
+      "image": "products/wanpy-sticks-a-lecher-thon-et-saumon.webp"
+    },
+    {
+      "id": "brit-care-recompense-chaton-poulet-myrtille-et-noix-de-coco-100-g",
+      "category": "chat-friandises",
+      "brand": "Brit Care",
+      "name": "Brit Care récompense chaton poulet, myrtille & noix de coco",
+      "size": "100 g",
+      "price": 12,
+      "image": "products/brit-care-recompense-chaton-poulet-myrtille-et-noix-de-coco.webp"
+    },
+    {
+      "id": "brit-care-recompense-chat-sterilise-saumon-cynorhodon-et-canneberge-100-g",
+      "category": "chat-friandises",
+      "brand": "Brit Care",
+      "name": "Brit Care récompense chat stérilisé saumon, cynorhodon et canneberge",
+      "size": "100 g",
+      "price": 12,
+      "image": "products/brit-care-recompense-chat-sterilise-saumon-cynorhodon-et-canneberge.webp"
+    },
+    {
+      "id": "brit-care-recompense-chat-adulte-poulet-argousier-et-myrtille-100-g",
+      "category": "chat-friandises",
+      "brand": "Brit Care",
+      "name": "Brit Care récompense chat adulte poulet, argousier et myrtille",
+      "size": "100 g",
+      "price": 12,
+      "image": "products/brit-care-recompense-chat-adulte-poulet-argousier-et-myrtille.webp"
+    },
+    {
+      "id": "brit-care-recompense-chat-adulte-agneau-et-noix-de-coco-100-g",
+      "category": "chat-friandises",
+      "brand": "Brit Care",
+      "name": "Brit Care récompense chat adulte agneau et noix de coco",
+      "size": "100 g",
+      "price": 12,
+      "image": "products/brit-care-recompense-chat-adulte-agneau-et-noix-de-coco.webp"
+    },
+    {
+      "id": "carnilove-canard-et-framboises-sauvages-50-g",
+      "category": "chat-friandises",
+      "brand": "Carnilove",
+      "name": "Carnilove canard & framboises sauvages",
+      "size": "50 g",
+      "price": 9.1,
+      "image": "products/carnilove-canard-et-framboises-sauvages.webp"
+    },
+    {
+      "id": "carnilove-sardines-et-persil-sauvages-50-g",
+      "category": "chat-friandises",
+      "brand": "Carnilove",
+      "name": "Carnilove sardines & persil sauvages",
+      "size": "50 g",
+      "price": 9.1,
+      "image": "products/carnilove-sardines-et-persil-sauvages.webp"
+    },
+    {
+      "id": "biokitty-baby-powder-5-l",
+      "category": "chat-litiere",
+      "brand": "BioKitty",
+      "name": "BioKitty baby powder",
+      "size": "5 L",
+      "price": 14,
+      "image": "products/biokitty-baby-powder.webp"
+    },
+    {
+      "id": "petclay-naturelle-5-l",
+      "category": "chat-litiere",
+      "brand": "Petclay",
+      "name": "Petclay naturelle",
+      "size": "5 L",
+      "price": 13,
+      "image": "products/petclay-naturelle.webp"
+    },
+    {
+      "id": "biokitty-baby-powder-10-l",
+      "category": "chat-litiere",
+      "brand": "BioKitty",
+      "name": "BioKitty baby powder",
+      "size": "10 L",
+      "price": 25,
+      "image": "products/biokitty-baby-powder.webp"
+    },
+    {
+      "id": "biokitty-savon-de-marseille-10-l",
+      "category": "chat-litiere",
+      "brand": "BioKitty",
+      "name": "BioKitty savon de Marseille",
+      "size": "10 L",
+      "price": 25,
+      "image": "products/biokitty-savon-de-marseille.webp"
+    },
+    {
+      "id": "vancat-superpremium-fast-clumping-10-kg",
+      "category": "chat-litiere",
+      "brand": "VanCat",
+      "name": "VanCat superpremium fast clumping",
+      "size": "10 kg",
+      "price": 33,
+      "image": "products/vancat-superpremium-fast-clumping.webp"
+    },
+    {
+      "id": "petclay-savon-de-marseille-10-l",
+      "category": "chat-litiere",
+      "brand": "Petclay",
+      "name": "Petclay savon de Marseille",
+      "size": "10 L",
+      "price": 25,
+      "image": "products/petclay-savon-de-marseille.webp"
+    },
+    {
+      "id": "petclay-lavande-10-l",
+      "category": "chat-litiere",
+      "brand": "Petclay",
+      "name": "Petclay lavande",
+      "size": "10 L",
+      "price": 25,
+      "image": "products/petclay-lavande.webp"
+    },
+    {
+      "id": "petclay-naturelle-20-l",
+      "category": "chat-litiere",
+      "brand": "Petclay",
+      "name": "Petclay naturelle",
+      "size": "20 L",
+      "price": 39,
+      "image": "products/petclay-naturelle-2.webp"
+    },
+    {
+      "id": "rocat-naturelle-sensitive-15-l",
+      "category": "chat-litiere",
+      "brand": "Rocat",
+      "name": "Rocat naturelle sensitive",
+      "size": "15 L",
+      "price": 34,
+      "image": "products/rocat-naturelle-sensitive.webp"
+    },
+    {
+      "id": "pelle-hygienique-blanche",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Pelle hygiénique blanche",
+      "size": null,
+      "price": 3.5,
+      "image": "products/pelle-hygienique-blanche.webp"
+    },
+    {
+      "id": "pelle-lilas",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Pelle lilas",
+      "size": null,
+      "price": 5.5,
+      "image": "products/pelle-lilas.webp"
+    },
+    {
+      "id": "pelle-beige",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Pelle beige",
+      "size": null,
+      "price": 5.5,
+      "image": "products/pelle-beige.webp"
+    },
+    {
+      "id": "pelle-macro-savic",
+      "category": "chat-accessoires",
+      "brand": "Savic",
+      "name": "Pelle macro Savic",
+      "size": null,
+      "price": 7,
+      "image": "products/pelle-macro-savic.webp"
+    },
+    {
+      "id": "bac-a-litiere-chaton",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Bac à litière chaton",
+      "size": null,
+      "price": 23,
+      "image": "products/bac-a-litiere-chaton.webp"
+    },
+    {
+      "id": "bac-a-litiere-avec-bord-beige",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Bac à litière avec bord beige",
+      "size": null,
+      "price": 28,
+      "image": "products/bac-a-litiere-avec-bord-beige.webp"
+    },
+    {
+      "id": "bac-a-litiere-avec-bord-lilas",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Bac à litière avec bord lilas",
+      "size": null,
+      "price": 28,
+      "image": "products/bac-a-litiere-avec-bord-lilas.webp"
+    },
+    {
+      "id": "maison-de-toilette",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Maison de toilette",
+      "size": null,
+      "price": 65,
+      "image": "products/maison-de-toilette.webp"
+    },
+    {
+      "id": "maison-de-toilette-avec-filtre",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Maison de toilette avec filtre",
+      "size": null,
+      "price": 60,
+      "image": "products/maison-de-toilette-avec-filtre.webp"
+    },
+    {
+      "id": "tapis-maison-de-toilette-croci-vert",
+      "category": "chat-accessoires",
+      "brand": "Croci",
+      "name": "Tapis maison de toilette Croci vert",
+      "size": null,
+      "price": 27,
+      "image": "products/tapis-maison-de-toilette-croci-vert.webp"
+    },
+    {
+      "id": "tapis-de-douche-pour-chien-et-chat",
+      "category": "chat-accessoires",
+      "brand": null,
+      "name": "Tapis de douche pour chien & chat",
+      "size": null,
+      "price": 32,
+      "image": "products/tapis-de-douche-pour-chien-et-chat.webp"
+    },
+    {
+      "id": "royal-canin-chiot-small-2-kg",
+      "category": "chien-croquettes",
+      "brand": "Royal Canin",
+      "name": "Royal Canin chiot small",
+      "size": "2 kg",
+      "price": 110,
+      "image": "products/royal-canin-chiot-small.webp"
+    },
+    {
+      "id": "royal-canin-adulte-small-2-kg",
+      "category": "chien-croquettes",
+      "brand": "Royal Canin",
+      "name": "Royal Canin adulte small",
+      "size": "2 kg",
+      "price": 100,
+      "image": "products/royal-canin-adulte-small.webp"
+    },
+    {
+      "id": "royal-canin-adulte-medium-4-kg",
+      "category": "chien-croquettes",
+      "brand": "Royal Canin",
+      "name": "Royal Canin adulte medium",
+      "size": "4 kg",
+      "price": 145,
+      "image": "products/royal-canin-adulte-medium.webp"
+    },
+    {
+      "id": "carnilove-agneau-et-sanglier-adulte-1-5-kg",
+      "category": "chien-croquettes",
+      "brand": "Carnilove",
+      "name": "Carnilove agneau & sanglier adulte",
+      "size": "1,5 kg",
+      "price": 50,
+      "image": "products/carnilove-agneau-et-sanglier-adulte.webp"
+    },
+    {
+      "id": "carnilove-reindeer-adulte-1-5-kg",
+      "category": "chien-croquettes",
+      "brand": "Carnilove",
+      "name": "Carnilove reindeer adulte",
+      "size": "1,5 kg",
+      "price": 50,
+      "image": "products/carnilove-reindeer-adulte.webp"
+    },
+    {
+      "id": "josera-poulet-et-riz-medium-et-large-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Josera",
+      "name": "Josera poulet & riz medium & large",
+      "size": "3 kg",
+      "price": 60,
+      "image": "products/josera-poulet-et-riz-medium-et-large.webp"
+    },
+    {
+      "id": "josera-toutes-races-performance-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Josera",
+      "name": "Josera toutes races performance",
+      "size": "3 kg",
+      "price": 75,
+      "image": "products/josera-toutes-races-performance.webp"
+    },
+    {
+      "id": "brit-chiot-small-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit",
+      "name": "Brit chiot small",
+      "size": "3 kg",
+      "price": 54,
+      "image": "products/brit-chiot-small.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-adulte-medium-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature adulte medium",
+      "size": "3 kg",
+      "price": 49,
+      "image": "products/brit-premium-by-nature-adulte-medium.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-adulte-large-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature adulte large",
+      "size": "3 kg",
+      "price": 49,
+      "image": "products/brit-premium-by-nature-adulte-large.webp"
+    },
+    {
+      "id": "brit-care-hypoallergenique-medium-agneau-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care hypoallergénique medium agneau",
+      "size": "3 kg",
+      "price": 65,
+      "image": "products/brit-care-hypoallergenique-medium-agneau.webp"
+    },
+    {
+      "id": "brit-care-hypoallergenique-large-agneau-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Care",
+      "name": "Brit Care hypoallergénique large agneau",
+      "size": "3 kg",
+      "price": 65,
+      "image": "products/brit-care-hypoallergenique-large-agneau.webp"
+    },
+    {
+      "id": "monge-adulte-medium-3-kg",
+      "category": "chien-croquettes",
+      "brand": "Monge",
+      "name": "Monge adulte medium",
+      "size": "3 kg",
+      "price": 87,
+      "image": "products/monge-adulte-medium.webp"
+    },
+    {
+      "id": "ownat-complet-4-kg",
+      "category": "chien-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat complet",
+      "size": "4 kg",
+      "price": 54,
+      "image": "products/ownat-complet.webp"
+    },
+    {
+      "id": "ownat-junior-4-kg",
+      "category": "chien-croquettes",
+      "brand": "Ownat",
+      "name": "Ownat junior",
+      "size": "4 kg",
+      "price": 70,
+      "image": "products/ownat-junior.webp"
+    },
+    {
+      "id": "dogsy-7-kg",
+      "category": "chien-croquettes",
+      "brand": "Dogsy",
+      "name": "Dogsy",
+      "size": "7 kg",
+      "price": 57,
+      "image": "products/dogsy.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-chiot-medium-15-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature chiot medium",
+      "size": "15 kg",
+      "price": 210,
+      "image": "products/brit-premium-by-nature-chiot-medium.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-adulte-medium-15-kg",
+      "category": "chien-croquettes",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature adulte medium",
+      "size": "15 kg",
+      "price": 165,
+      "image": "products/brit-premium-by-nature-adulte-medium.webp"
+    },
+    {
+      "id": "josi-regular-toutes-races-15-kg",
+      "category": "chien-croquettes",
+      "brand": "Josi",
+      "name": "Josi regular toutes races",
+      "size": "15 kg",
+      "price": 180,
+      "image": "products/josi-regular-toutes-races.webp"
+    },
+    {
+      "id": "carniplus-vrac-large-500-g",
+      "category": "chien-croquettes",
+      "brand": "Carniplus",
+      "name": "Carniplus vrac large",
+      "size": "500 g",
+      "price": 7.5,
+      "image": "products/carniplus-vrac-large.webp"
+    },
+    {
+      "id": "carniplus-vrac-large-1-kg",
+      "category": "chien-croquettes",
+      "brand": "Carniplus",
+      "name": "Carniplus vrac large",
+      "size": "1 kg",
+      "price": 14,
+      "image": "products/carniplus-vrac-large.webp"
+    },
+    {
+      "id": "mypets-premium-small-500-g",
+      "category": "chien-croquettes",
+      "brand": "Mypets",
+      "name": "Mypets premium small",
+      "size": "500 g",
+      "price": 7.5,
+      "image": "products/mypets-premium-small.webp"
+    },
+    {
+      "id": "mypets-premium-small-1-kg",
+      "category": "chien-croquettes",
+      "brand": "Mypets",
+      "name": "Mypets premium small",
+      "size": "1 kg",
+      "price": 14,
+      "image": "products/mypets-premium-small.webp"
+    },
+    {
+      "id": "miglior-cane-gibier-bouchees-en-sauce-405-g",
+      "category": "chien-patees",
+      "brand": "Miglior Cane",
+      "name": "Miglior Cane gibier bouchées en sauce",
+      "size": "405 g",
+      "price": 6.3,
+      "image": "products/miglior-cane-gibier-bouchees-en-sauce.webp"
+    },
+    {
+      "id": "miglior-cane-boeuf-et-legumes-bouchees-en-sauce-405-g",
+      "category": "chien-patees",
+      "brand": "Miglior Cane",
+      "name": "Miglior Cane bœuf & légumes bouchées en sauce",
+      "size": "405 g",
+      "price": 6.3,
+      "image": "products/miglior-cane-boeuf-et-legumes-bouchees-en-sauce.webp"
+    },
+    {
+      "id": "miglior-cane-poulet-et-dinde-bouchees-en-sauce-405-g",
+      "category": "chien-patees",
+      "brand": "Miglior Cane",
+      "name": "Miglior Cane poulet & dinde bouchées en sauce",
+      "size": "405 g",
+      "price": 6.3,
+      "image": "products/miglior-cane-poulet-et-dinde-bouchees-en-sauce.webp"
+    },
+    {
+      "id": "morando-professional-agneau-patee-400-g",
+      "category": "chien-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional agneau pâtée",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-agneau-patee.webp"
+    },
+    {
+      "id": "morando-professional-poulet-et-dinde-patee-400-g",
+      "category": "chien-patees",
+      "brand": "Morando Professional",
+      "name": "Morando Professional poulet & dinde pâtée",
+      "size": "400 g",
+      "price": 6.8,
+      "image": "products/morando-professional-poulet-et-dinde-patee.webp"
+    },
+    {
+      "id": "monge-adulte-veau-400-g",
+      "category": "chien-patees",
+      "brand": "Monge",
+      "name": "Monge adulte veau",
+      "size": "400 g",
+      "price": 9,
+      "image": "products/monge-adulte-veau.webp"
+    },
+    {
+      "id": "monge-chiot-veau-et-legumes-400-g",
+      "category": "chien-patees",
+      "brand": "Monge",
+      "name": "Monge chiot veau & légumes",
+      "size": "400 g",
+      "price": 9,
+      "image": "products/monge-chiot-veau-et-legumes.webp"
+    },
+    {
+      "id": "barquette-morando-junior-chiot-veau-150-g",
+      "category": "chien-patees",
+      "brand": "Morando",
+      "name": "Barquette Morando junior chiot veau",
+      "size": "150 g",
+      "price": 6,
+      "image": "products/barquette-morando-junior-chiot-veau.webp"
+    },
+    {
+      "id": "barquette-miglior-cane-poulet-et-carottes-150-g",
+      "category": "chien-patees",
+      "brand": "Miglior Cane",
+      "name": "Barquette Miglior Cane poulet & carottes",
+      "size": "150 g",
+      "price": 5.5,
+      "image": "products/barquette-miglior-cane-poulet-et-carottes.webp"
+    },
+    {
+      "id": "monge-adulte-porc-400-g",
+      "category": "chien-patees",
+      "brand": "Monge",
+      "name": "Monge adulte porc",
+      "size": "400 g",
+      "price": 9,
+      "image": "products/monge-adulte-porc.webp"
+    },
+    {
+      "id": "recompense-brit-care-endurance-agneau-banane-et-melon",
+      "category": "chien-friandises",
+      "brand": "Brit Care",
+      "name": "Récompense Brit Care endurance agneau, banane et melon",
+      "size": null,
+      "price": 15,
+      "image": "products/recompense-brit-care-endurance-agneau-banane-et-melon.webp"
+    },
+    {
+      "id": "recompense-truly-sticks-poulet-et-fromage",
+      "category": "chien-friandises",
+      "brand": "Truly",
+      "name": "Récompense Truly sticks poulet & fromage",
+      "size": null,
+      "price": 14,
+      "image": "products/recompense-truly-sticks-poulet-et-fromage.webp"
+    },
+    {
+      "id": "recompense-truly-chicken-bones",
+      "category": "chien-friandises",
+      "brand": "Truly",
+      "name": "Récompense Truly chicken bones",
+      "size": null,
+      "price": 14,
+      "image": "products/recompense-truly-chicken-bones.webp"
+    },
+    {
+      "id": "serrano-chiot-poulet",
+      "category": "chien-friandises",
+      "brand": "Serrano",
+      "name": "Serrano chiot poulet",
+      "size": null,
+      "price": 8.8,
+      "image": "products/serrano-chiot-poulet.webp"
+    },
+    {
+      "id": "serrano-chien-adulte-poulet",
+      "category": "chien-friandises",
+      "brand": "Serrano",
+      "name": "Serrano chien adulte poulet",
+      "size": null,
+      "price": 8.8,
+      "image": "products/serrano-chien-adulte-poulet.webp"
+    },
+    {
+      "id": "brit-premium-by-nature-collagen-sticks",
+      "category": "chien-friandises",
+      "brand": "Brit Premium by Nature",
+      "name": "Brit Premium by Nature collagen sticks",
+      "size": null,
+      "price": 17,
+      "image": "products/brit-premium-by-nature-collagen-sticks.webp"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { products, site } from "../lib/site";
+import { site } from "../lib/site";
 import { ArrowIcon, Rating } from "./icons";
 
 const stats = [
@@ -19,39 +19,6 @@ export function Stats() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Selection() {
-  return (
-    <section id="selection" className="wrap section section--tight">
-      <div className="section__head">
-        <div className="section__titles">
-          <span className="eyebrow">La sélection</span>
-          <h2 className="h2 serif">
-            Les <em>indispensables</em> du moment.
-          </h2>
-        </div>
-        <a className="link-underline" href="#rayons">
-          <span>Toute la boutique</span>
-          <ArrowIcon />
-        </a>
-      </div>
-      <div className="products">
-        {products.map((p) => (
-          <article key={p.category} className="product">
-            <div className="product__photo placeholder" role="img" aria-label="Emplacement pour une photo produit">
-              <span className="placeholder__label">[ Photo produit ]</span>
-            </div>
-            <div className="product__body">
-              <span className="product__cat">{p.category}</span>
-              <h3 className="product__name">[ Nom du produit ]</h3>
-              <span className="product__price serif">[ Prix ] DT</span>
-            </div>
-          </article>
-        ))}
       </div>
     </section>
   );

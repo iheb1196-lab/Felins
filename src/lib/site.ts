@@ -11,10 +11,3 @@ export const site = {
 
 /** WhatsApp chat link with a pre-filled message. */
 export const whatsappText = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
-
-export const products = [
-  { category: "Chat · Croquettes" },
-  { category: "Chien · Croquettes" },
-  { category: "Chat · Litière" },
-  { category: "Chien · Friandises" },
-] as const;

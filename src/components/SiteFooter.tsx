@@ -7,7 +7,7 @@ const columns = [
     links: [
       { label: "Chats", href: "#rayons" },
       { label: "Chiens", href: "#rayons" },
-      { label: "La sélection", href: "#selection" },
+      { label: "Le catalogue", href: "#catalogue" },
     ],
   },
   {
