@@ -1094,12 +1094,17 @@ button.btn--line {
 /* The packshots sit on white: multiplied, the white takes the colour of the tile. */
 .product__photo {
   position: relative;
+  flex: none;
+  width: 100%;
   aspect-ratio: 1 / 1;
   background: var(--beige);
   isolation: isolate;
   transition: box-shadow 0.2s;
 }
 .product__photo img {
+  /* Keep the photo's natural dimensions out of the card's flex layout. */
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
