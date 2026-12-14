@@ -1,8 +1,8 @@
 import { site } from "../lib/site";
 import AnimalHero from "./AnimalHero";
-import { ChatIcon, Rating } from "./icons";
+import { ArrowIcon, ChatIcon, Rating } from "./icons";
 
-export default function Hero() {
+export default function Hero({ mobile }: { mobile: boolean }) {
   return (
     <section id="accueil" className="wrap hero">
       <div className="hero__copy">
@@ -15,23 +15,21 @@ export default function Hero() {
           <em>Mais les bonnes.</em>
         </h1>
         <p className="hero__lead">
-          On prend le temps de comprendre votre chien ou votre chat avant de vous recommander quoi que ce
-          soit. Et une fois le bon choix fait, on vous le livre en 24 h dans le Grand Tunis.
+          {mobile
+            ? "Parlez-nous de votre chat ou de votre chien. On vous aide à choisir les croquettes qui lui conviennent."
+            : "On prend le temps de comprendre votre chien ou votre chat avant de vous recommander quoi que ce soit. Et une fois le bon choix fait, on vous le livre en 24 h dans le Grand Tunis."}
         </p>
         <div className="hero__actions">
-          <a className="btn btn--ink btn--lg" href={site.whatsapp}>
-            <ChatIcon />
-            <span>Demander un conseil gratuit</span>
+          <a className="btn btn--ink btn--lg" href={mobile ? "#catalogue" : site.whatsapp}>
+            {mobile ? <>Voir le catalogue <ArrowIcon /></> : <><ChatIcon /> Demander un conseil gratuit</>}
           </a>
-          <a className="link-underline" href="#rayons">
-            Voir les rayons
+          <a className="link-underline" href={mobile ? site.whatsapp : "#rayons"}>
+            {mobile ? <><ChatIcon /> Conseil gratuit</> : "Voir les rayons"}
           </a>
         </div>
         <Rating />
       </div>
-      <div className="hero__art">
-        <AnimalHero />
-      </div>
+      {!mobile && <div className="hero__art"><AnimalHero /></div>}
     </section>
   );
 }

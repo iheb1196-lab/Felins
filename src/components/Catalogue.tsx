@@ -120,19 +120,22 @@ function ProductCard({ product }: { product: Product }) {
 
 type Props = { view: CatalogueView; onView: (view: CatalogueView) => void };
 
-export default function Catalogue({ view, onView, catalogue }: Props & { catalogue: ReturnType<typeof useCatalogue> }) {
+export default function Catalogue({ view, onView, catalogue, mobile }: Props & { catalogue: ReturnType<typeof useCatalogue>; mobile: boolean }) {
   return (
     <section id="catalogue" className="wrap section catalogue">
-      <div className="section__head section__head--wide">
+      <div id={mobile ? "rayons" : undefined} className="section__head section__head--wide">
         <div className="section__titles">
-          <span className="eyebrow">Le catalogue</span>
-          <h2 className="h2 serif">
-            Composez <em>votre commande.</em>
-          </h2>
+          {mobile ? <h2 className="h2 serif">Le <em>catalogue.</em></h2> : (
+            <>
+              <span className="eyebrow">Le catalogue</span>
+              <h2 className="h2 serif">Composez <em>votre commande.</em></h2>
+            </>
+          )}
         </div>
         <p className="section__intro">
-          Ajoutez ce qu’il vous faut, puis envoyez la liste sur WhatsApp. On confirme la disponibilité et la
-          livraison avec vous.
+          {mobile
+            ? "Préparez votre liste pour WhatsApp."
+            : "Ajoutez ce qu’il vous faut, puis envoyez la liste sur WhatsApp. On confirme la disponibilité et la livraison avec vous."}
         </p>
       </div>
 
@@ -230,7 +233,7 @@ function Listings({ view, onView, products }: Props & { products: Product[] }) {
         )}
       </div>
 
-      <p className="catalogue__count" role="status">
+      <p className={query || category ? "catalogue__count" : "catalogue__count catalogue__count--in-tabs"} role="status">
         {found.length === 0 ? "Aucun produit" : `${found.length} produit${found.length > 1 ? "s" : ""}`}
         {query && ` pour « ${query} »`}
       </p>

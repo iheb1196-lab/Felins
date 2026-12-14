@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#F5F1E8" />
     <link rel="icon" type="image/svg+xml" href="/logo-ink.svg" />
-    <link rel="preload" href="/animals.svg" as="image" type="image/svg+xml" />
+    <link rel="preload" href="/animals.svg" as="image" type="image/svg+xml" media="(width >= 768px) and (height >= 500px)" />
 
     <!-- Decides before first paint whether the loading screen plays: once per session, never
          with reduced motion. Also unlocks scrolling after 6.5 s even if the app fails to load.
@@ -19,7 +19,7 @@
       (function () {
         var d = document.documentElement, s = "skip";
         try {
-          if (!/^\/admin\/?$/.test(location.pathname) && !sessionStorage.getItem("fc-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) s = "play";
+          if (!/^\/admin\/?$/.test(location.pathname) && !sessionStorage.getItem("fc-intro") && matchMedia("(width >= 768px) and (height >= 500px) and (prefers-reduced-motion: no-preference)").matches) s = "play";
         } catch (e) {}
         d.dataset.intro = s;
         if (s === "play") setTimeout(function () { if (d.dataset.intro === "play") d.dataset.intro = "done"; }, 6500);

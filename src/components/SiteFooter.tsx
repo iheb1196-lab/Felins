@@ -5,9 +5,9 @@ const columns = [
   {
     title: "Rayons",
     links: [
-      { label: "Chats", href: "#rayons" },
-      { label: "Chiens", href: "#rayons" },
-      { label: "Le catalogue", href: "#catalogue" },
+      { label: "Chats", href: "#rayons", rayon: "chats" },
+      { label: "Chiens", href: "#rayons", rayon: "chiens" },
+      { label: "Le catalogue", href: "#catalogue", rayon: null },
     ],
   },
   {
@@ -27,7 +27,7 @@ const columns = [
   },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({ onPick }: { onPick?: (rayon: string | null) => void }) {
   return (
     <footer className="footer dark">
       <div className="wrap footer__inner">
@@ -40,17 +40,20 @@ export default function SiteFooter() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="footer__col">
               <span className="footer__heading">{col.title}</span>
-              {col.links.map((l) => (
-                <a key={l.label} className="foot-link footer__link" href={l.href}>
-                  {l.label}
-                </a>
-              ))}
+              {col.links.map((link) => {
+                const pick = onPick && "rayon" in link ? () => onPick(link.rayon) : undefined;
+                return (
+                  <a key={link.label} className="foot-link footer__link" href={pick ? "#catalogue" : link.href} onClick={pick}>
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
           ))}
         </div>
         <div className="footer__bottom">
           <span>© 2026 Félins &amp; Croquettes · La Soukra, Tunis</span>
-          <span>[ Mentions légales ]</span>
+          <span className="footer__placeholder">[ Mentions légales ]</span>
         </div>
       </div>
     </footer>
