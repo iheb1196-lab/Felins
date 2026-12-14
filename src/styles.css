@@ -1093,6 +1093,7 @@ button.btn--line {
 }
 /* The packshots sit on white: multiplied, the white takes the colour of the tile. */
 .product__photo {
+  position: relative;
   aspect-ratio: 1 / 1;
   background: var(--beige);
   isolation: isolate;
@@ -1104,13 +1105,61 @@ button.btn--line {
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+.photo-placeholder {
+  padding: 26%;
+  opacity: .24;
+}
 .product.is-in .product__photo {
   box-shadow: inset 0 0 0 1px var(--ink);
+}
+.product__discount {
+  position: absolute;
+  inset: clamp(6px, 4cqw, 14px) auto auto clamp(6px, 4cqw, 14px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.product__gallery {
+  position: absolute;
+  bottom: clamp(6px, 4cqw, 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.product__gallery button {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 20cqw, 44px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.product__gallery button:first-child svg {
+  transform: rotate(180deg);
+}
+.product__gallery button:hover {
+  background: var(--beige);
 }
 .product__body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow-wrap: anywhere;
 }
 .product__cat {
   font-size: 12px;
@@ -1131,6 +1180,24 @@ button.btn--line {
   line-height: 1.4;
   color: var(--muted);
 }
+.product__description {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: pre-line;
+}
+.product__description button {
+  display: block;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
 .product__foot {
   margin-top: auto;
   display: flex;
@@ -1138,6 +1205,15 @@ button.btn--line {
   align-items: center;
   justify-content: space-between;
   gap: 10px 12px;
+}
+.product__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.product__prices del {
+  color: var(--muted);
+  font-size: 14px;
 }
 .product__price {
   font-weight: 500;
@@ -1766,6 +1842,7 @@ html:has(.order[open]) .orderbar {
   flex-direction: column;
   gap: 4px;
   padding-top: 2px;
+  overflow-wrap: anywhere;
 }
 .line__name {
   font-size: 16px;
@@ -1784,6 +1861,7 @@ html:has(.order[open]) .orderbar {
 .line__controls {
   grid-column: 2 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;

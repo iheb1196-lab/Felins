@@ -5,16 +5,17 @@ import {
   categoriesOf,
   categoryLine,
   formatPrice,
+  listMillimes,
   matches,
   millimes,
   productLabel,
-  products,
   rayonOf,
   rayons,
   type Product,
 } from "../lib/catalogue";
 import { whatsappText } from "../lib/site";
-import { CloseIcon, PlusIcon, SearchIcon } from "./icons";
+import type { useCatalogue } from "../lib/useCatalogue";
+import { ArrowIcon, CloseIcon, PlusIcon, SearchIcon } from "./icons";
 import Stepper from "./Stepper";
 
 /** What the catalogue is showing. `null` means "no filter". */
@@ -23,6 +24,49 @@ export const wholeCatalogue: CatalogueView = { rayon: null, category: null, quer
 
 /** Three rows on a wide screen; "Afficher la suite" brings the next batch. */
 const PAGE = 12;
+
+function ProductPhoto({ product }: { product: Product }) {
+  const photos = product.images?.length ? product.images : product.image ? [product.image] : [];
+  const [selected, setSelected] = useState(0);
+  const index = selected < photos.length ? selected : 0;
+  const label = productLabel(product);
+  const step = (delta: number) => setSelected((index + delta + photos.length) % photos.length);
+
+  return (
+    <div className="product__photo">
+      {photos.length > 0 ? (
+        <img src={asset(photos[index])} alt={label} width={320} height={320} loading="lazy" decoding="async" />
+      ) : <img className="photo-placeholder" src={asset("logo-ink.svg")} alt="" />}
+      {!!product.discountPercent && <span className="product__discount">−{product.discountPercent} %</span>}
+      {photos.length > 1 && (
+        <div className="product__gallery" role="group" aria-label={`Photos de ${label}`}>
+          <button type="button" aria-label={`Photo précédente de ${label}`} onClick={() => step(-1)}>
+            <ArrowIcon />
+          </button>
+          <span aria-live="polite" aria-atomic="true">{index + 1} / {photos.length}</span>
+          <button type="button" aria-label={`Photo suivante de ${label}`} onClick={() => step(1)}>
+            <ArrowIcon />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Description({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const long = text.length > 120;
+  return (
+    <p className="product__description">
+      {long && !expanded ? `${text.slice(0, 120).trimEnd()}…` : text}
+      {long && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Réduire" : "Lire la suite"}
+        </button>
+      )}
+    </p>
+  );
+}
 
 function ProductCard({ product }: { product: Product }) {
   const { qtyOf, setQty } = useCart();
@@ -47,16 +91,20 @@ function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className={`product${inOrder ? " is-in" : ""}`}>
-      <div className="product__photo">
-        {product.image && <img src={asset(product.image)} alt="" width={320} height={320} loading="lazy" decoding="async" />}
-      </div>
+      <ProductPhoto product={product} />
       <div className="product__body">
         <span className="product__cat">{categoryLine(product)}</span>
         <h3 className="product__name">{product.name}</h3>
         {product.size && <span className="product__size">{product.size}</span>}
+        {product.description && <Description text={product.description} />}
       </div>
       <div className="product__foot">
-        <span className="product__price serif">{formatPrice(millimes(product))}</span>
+        <div className="product__prices">
+          {!!product.discountPercent && (
+            <del><span className="sr-only">Ancien prix </span>{formatPrice(listMillimes(product))}</del>
+          )}
+          <span className="product__price serif">{formatPrice(millimes(product))}</span>
+        </div>
         {inOrder ? (
           <Stepper label={label} qty={qty} onChange={change} plusRef={plusRef} />
         ) : (
@@ -72,7 +120,37 @@ function ProductCard({ product }: { product: Product }) {
 
 type Props = { view: CatalogueView; onView: (view: CatalogueView) => void };
 
-export default function Catalogue({ view, onView }: Props) {
+export default function Catalogue({ view, onView, catalogue }: Props & { catalogue: ReturnType<typeof useCatalogue> }) {
+  return (
+    <section id="catalogue" className="wrap section catalogue">
+      <div className="section__head section__head--wide">
+        <div className="section__titles">
+          <span className="eyebrow">Le catalogue</span>
+          <h2 className="h2 serif">
+            Composez <em>votre commande.</em>
+          </h2>
+        </div>
+        <p className="section__intro">
+          Ajoutez ce qu’il vous faut, puis envoyez la liste sur WhatsApp. On confirme la disponibilité et la
+          livraison avec vous.
+        </p>
+      </div>
+
+      {catalogue.products ? (
+        <Listings view={view} onView={onView} products={catalogue.products} />
+      ) : catalogue.status === "error" ? (
+        <div className="catalogue__empty" role="alert">
+          <p className="catalogue__empty-title serif">Le catalogue est momentanément indisponible.</p>
+          <button type="button" className="btn btn--line btn--md" onClick={catalogue.retry}>Réessayer</button>
+        </div>
+      ) : (
+        <p className="catalogue__count" role="status">Chargement du catalogue…</p>
+      )}
+    </section>
+  );
+}
+
+function Listings({ view, onView, products }: Props & { products: Product[] }) {
   const { rayon, category } = view;
   const query = view.query.trim();
 
@@ -91,20 +169,7 @@ export default function Catalogue({ view, onView }: Props) {
   );
 
   return (
-    <section id="catalogue" className="wrap section catalogue">
-      <div className="section__head section__head--wide">
-        <div className="section__titles">
-          <span className="eyebrow">Le catalogue</span>
-          <h2 className="h2 serif">
-            Composez <em>votre commande.</em>
-          </h2>
-        </div>
-        <p className="section__intro">
-          Ajoutez ce qu’il vous faut, puis envoyez la liste sur WhatsApp. On confirme la disponibilité et la
-          livraison avec vous.
-        </p>
-      </div>
-
+    <>
       <div className="filters">
         <div className="filters__row">
           <div className="tabs" role="group" aria-label="Rayon">
@@ -179,11 +244,10 @@ export default function Catalogue({ view, onView }: Props) {
       ) : (
         <div className="catalogue__empty">
           <p className="catalogue__empty-title serif">
-            Rien pour <em>« {query} »</em>
-            {rayon ? " dans ce rayon." : "."}
+            {query ? <>Rien pour <em>« {query} »</em>{rayon ? " dans ce rayon." : "."}</> : "Aucun produit pour le moment."}
           </p>
           <p className="catalogue__empty-text">
-            Essayez un autre mot, ou écrivez-nous : on vous dit tout de suite si on l’a en boutique.
+            {query ? "Essayez un autre mot ou écrivez-nous pour vérifier la disponibilité en boutique." : "Écrivez-nous pour connaître les produits disponibles en boutique."}
           </p>
           <div className="catalogue__empty-actions">
             {rayon && (
@@ -191,7 +255,12 @@ export default function Catalogue({ view, onView }: Props) {
                 Chercher dans tout le catalogue
               </button>
             )}
-            <a className="link-underline" href={whatsappText(`Bonjour ! Je cherche « ${query} ». Est-ce que vous l’avez ?`)}>
+            <a
+              className="link-underline"
+              href={whatsappText(query
+                ? `Bonjour ! Je cherche « ${query} ». Est-ce que vous l’avez ?`
+                : "Bonjour ! Quels produits sont disponibles en boutique ?")}
+            >
               Demander sur WhatsApp
             </a>
           </div>
@@ -208,6 +277,6 @@ export default function Catalogue({ view, onView }: Props) {
           </button>
         </div>
       )}
-    </section>
+    </>
   );
 }

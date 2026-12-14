@@ -19,7 +19,7 @@
       (function () {
         var d = document.documentElement, s = "skip";
         try {
-          if (!sessionStorage.getItem("fc-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) s = "play";
+          if (!/^\/admin\/?$/.test(location.pathname) && !sessionStorage.getItem("fc-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) s = "play";
         } catch (e) {}
         d.dataset.intro = s;
         if (s === "play") setTimeout(function () { if (d.dataset.intro === "play") d.dataset.intro = "done"; }, 6500);

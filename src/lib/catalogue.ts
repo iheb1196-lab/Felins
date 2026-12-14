@@ -1,6 +1,6 @@
 import data from "../data/products.json";
 
-/** The catalogue lives in src/data/products.json, written by scripts/import-catalogue.py from the Excel files. */
+/** The spreadsheet import supplies the category list and initial catalogue. */
 export type Rayon = { id: string; label: string; animal: string };
 export type Category = { id: string; rayon: string; label: string };
 export type Product = {
@@ -11,17 +11,19 @@ export type Product = {
   size: string | null;
   /** In dinars, e.g. 62.5 */
   price: number;
-  /** Path inside /public; null when the spreadsheet row has no photo. */
+  discountPercent?: number;
+  description?: string;
+  /** Asset paths relative to the site root. The first photo is also used in the order. */
   image: string | null;
+  images?: string[];
 };
 
 export const rayons: Rayon[] = data.rayons;
 export const categories: Category[] = data.categories;
-export const products: Product[] = data.products;
+export const staticProducts: Product[] = data.products;
 
 const rayonById = new Map(rayons.map((r) => [r.id, r]));
 const categoryById = new Map(categories.map((c) => [c.id, c]));
-export const productById = new Map(products.map((p) => [p.id, p]));
 
 export const categoriesOf = (rayonId: string) => categories.filter((c) => c.rayon === rayonId);
 export const rayonOf = (p: Product) => categoryById.get(p.category)!.rayon;
@@ -36,7 +38,9 @@ export function categoryLine(p: Product) {
 export const productLabel = (p: Product) => (p.size ? `${p.name} ${p.size}` : p.name);
 
 /** Prices are added up in millimes (1 DT = 1000) so that 4,950 + 3,300 stays exact. */
-export const millimes = (p: Product) => Math.round(p.price * 1000);
+export const listMillimes = (p: Pick<Product, "price">) => Math.round(p.price * 1000);
+export const millimes = (p: Pick<Product, "price" | "discountPercent">) =>
+  Math.max(1, Math.round((listMillimes(p) * (100 - (p.discountPercent ?? 0))) / 100));
 
 const whole = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 const withMillimes = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
@@ -55,13 +59,9 @@ export const fold = (text: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-const haystacks = new Map(
-  products.map((p) => [p.id, fold(`${p.name} ${p.brand ?? ""} ${p.size ?? ""} ${categoryLine(p)}`)]),
-);
-
 /** Every word of the query has to appear somewhere in the product. */
 export function matches(p: Product, query: string) {
-  const haystack = haystacks.get(p.id)!;
+  const haystack = fold([p.name, p.brand, p.size, categoryLine(p), p.description].join(" "));
   return fold(query)
     .split(/\s+/)
     .filter(Boolean)

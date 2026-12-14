@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { formatPrice, millimes, productById, productLabel, type Product } from "./catalogue";
+import { formatPrice, millimes, productLabel, staticProducts, type Product } from "./catalogue";
 import { site, whatsappText } from "./site";
 
 type Item = { id: string; qty: number };
@@ -8,7 +8,7 @@ export type Line = { product: Product; qty: number; total: number };
 const STORAGE_KEY = "fc-order";
 const MAX_QTY = 99;
 
-/** The order survives a reload; anything that no longer matches the catalogue is dropped. */
+/** Product IDs can only be checked once the live catalogue arrives. */
 function readStored(): Item[] {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
@@ -16,7 +16,7 @@ function readStored(): Item[] {
     const seen = new Set<string>();
     return raw.flatMap((entry: unknown) => {
       const { id, qty } = (entry ?? {}) as Partial<Item>;
-      if (typeof id !== "string" || !productById.has(id) || seen.has(id)) return [];
+      if (typeof id !== "string" || seen.has(id)) return [];
       if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1) return [];
       seen.add(id);
       return [{ id, qty: Math.min(qty, MAX_QTY) }];
@@ -45,22 +45,26 @@ type Cart = {
 
 const CartContext = createContext<Cart | null>(null);
 
-export function CartProvider({ children }: { children: ReactNode }) {
+export function CartProvider({ products, children }: { products: Product[] | null; children: ReactNode }) {
   const [items, setItems] = useState<Item[]>(readStored);
   const [cleared, setCleared] = useState<Item[] | null>(null);
+  const productById = useMemo(() => new Map(products?.map((p) => [p.id, p])), [products]);
 
   useEffect(() => {
+    if (!products) return;
+    // The static catalogue may lack newer products. Only prune IDs on a successful live read.
+    const stored = products === staticProducts ? items : items.filter(({ id }) => productById.has(id));
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
       /* private mode: the order just won't survive a reload */
     }
-  }, [items]);
+  }, [items, products, productById]);
 
   const cart = useMemo<Cart>(() => {
-    const lines = items.map(({ id, qty }) => {
-      const product = productById.get(id)!;
-      return { product, qty, total: millimes(product) * qty };
+    const lines = items.flatMap(({ id, qty }) => {
+      const product = productById.get(id);
+      return product ? [{ product, qty, total: millimes(product) * qty }] : [];
     });
     const count = lines.reduce((n, l) => n + l.qty, 0);
     const total = lines.reduce((n, l) => n + l.total, 0);
@@ -88,10 +92,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (cleared) setItems(cleared);
         setCleared(null);
       },
-      canUndo: cleared !== null && cleared.length > 0,
+      canUndo: cleared !== null && cleared.some(({ id }) => productById.has(id)),
       whatsappUrl: whatsappText(orderMessage(lines, count, total)),
     };
-  }, [items, cleared]);
+  }, [items, cleared, productById]);
 
   return <CartContext.Provider value={cart}>{children}</CartContext.Provider>;
 }

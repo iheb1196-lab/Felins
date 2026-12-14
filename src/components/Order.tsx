@@ -104,12 +104,13 @@ export default function Order() {
                 {cart.lines.map(({ product, qty, total }) => (
                   <li key={product.id} className="line">
                     <div className="line__photo">
-                      {product.image && <img src={asset(product.image)} alt="" width={72} height={72} />}
+                      <img className={product.image ? undefined : "photo-placeholder"} src={asset(product.image || "logo-ink.svg")} alt="" width={72} height={72} />
                     </div>
                     <div className="line__body">
                       <span className="line__name">{product.name}</span>
                       <span className="line__meta">
                         {[product.size, formatPrice(millimes(product))].filter(Boolean).join(" · ")}
+                        {!!product.discountPercent && <strong> (−{product.discountPercent} %)</strong>}
                       </span>
                     </div>
                     <button
